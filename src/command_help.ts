@@ -1,9 +1,9 @@
-import { getCommands } from "./commands.js"
+import { type State } from "./state.js"
 
-export function commandHelp() {
+export function commandHelp(state: State) {
     console.log("Welcome to the Pokedex!\nUsage:\n")
-    const commands = getCommands();
-    for (const command of Object.values(commands)) {
+
+    for (const command of Object.values(state.commands)) {
         console.log(`${command.name}: ${command.description}`);
     }
 };

@@ -1,26 +1,22 @@
-import { createInterface } from "readline";
-import { getCommands } from "./commands.js";
+import { type State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
-    return input.toLocaleLowerCase().trim().split(" ");
+    return input.toLocaleLowerCase().trim().split(/\s+/);
 }
-export function startREPL() {
-    const rl = createInterface({
-        input: process.stdin,
-        output: process.stdout,
-        prompt: "Pokedex > ",
-    });
+export function startREPL(state: State) {
+    const rl = state.rl;
+    const commands = state.commands;
 
     rl.prompt()
     rl.on("line", (input) => {
         const words = cleanInput(input);
 
-        rl.prompt();
         if (words.length === 0) {
             rl.prompt();
             return;
         }
-        const commands = getCommands();
+
+        rl.prompt();
         const command = commands[words[0]]
 
         if (!command) {
@@ -28,8 +24,8 @@ export function startREPL() {
             rl.prompt();
             return;
         }
-        command.callback(commands);
+
+        command.callback(state);
         rl.prompt();
-        
     });
 }
