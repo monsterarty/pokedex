@@ -1,12 +1,7 @@
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
-import { State } from "./state.js";
+import type { CLICommand } from "./state.js";
 
-export type CLICommand = {
-    name: string;
-    description: string;
-    callback: (state: State) => void;
-};
 
 export function getCommands(): Record<string, CLICommand> {
     return {

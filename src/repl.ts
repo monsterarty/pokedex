@@ -8,7 +8,7 @@ export function startREPL(state: State) {
     const commands = state.commands;
 
     rl.prompt()
-    rl.on("line", (input) => {
+    rl.on("line", async (input) => {
         const words = cleanInput(input);
 
         if (words.length === 0) {
@@ -16,7 +16,6 @@ export function startREPL(state: State) {
             return;
         }
 
-        rl.prompt();
         const command = commands[words[0]]
 
         if (!command) {
@@ -25,7 +24,11 @@ export function startREPL(state: State) {
             return;
         }
 
-        command.callback(state);
+        try {
+            command.callback(state);
+        } catch (err) {
+            console.log(err);
+        }
         rl.prompt();
     });
 }
