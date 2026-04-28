@@ -3,7 +3,7 @@ import { type State } from "./state.js";
 export function cleanInput(input: string): string[] {
     return input.toLocaleLowerCase().trim().split(/\s+/);
 }
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
     const rl = state.rl;
     const commands = state.commands;
 
@@ -25,9 +25,9 @@ export function startREPL(state: State) {
         }
 
         try {
-            command.callback(state);
+            await command.callback(state);
         } catch (err) {
-            console.log(err);
+            throw new Error(`Error occured on command callback`)
         }
         rl.prompt();
     });

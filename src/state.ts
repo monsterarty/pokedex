@@ -1,16 +1,21 @@
 import { createInterface, type Interface } from "readline";
 import { getCommands } from "./commands.js";
+import { PokeAPI } from "./pokeapi.js";
 
 export type CLICommand = {
     name: string;
     description: string;
-    callback: (state: State) => void;
+    callback: (state: State) => Promise<void>;
 };
 
 export type State = {
     rl: Interface;
     commands: Record<string, CLICommand>;
+    pokeAPI: PokeAPI;
+    nextLocationsURL: string | null;
+    previousLocationsURL: string | null;
 };
+
 
 export function initState(): State {
     const rl = createInterface({
@@ -19,7 +24,11 @@ export function initState(): State {
         prompt: "Pokedex > ",
     });
     const commands = getCommands();
+    const pokeAPI = new PokeAPI();
+    const nextLocationsURL = null;
+    const previousLocationsURL = null;
+    
 
-    return { rl, commands };
+    return { rl, commands, pokeAPI, nextLocationsURL, previousLocationsURL};
 }
 
