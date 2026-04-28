@@ -19,13 +19,18 @@ export function getCommands(): Record<string, CLICommand> {
         },
         map: {
             name: "map",
-            description: "Displays Maps of...?",
+            description: "List of maps Next",
             callback: commandMap,
         },
         mapb: {
             name: "mapb",
-            description: "Displays Maps Back?",
+            description: "List of maps Previous",
             callback: commandMapb,
+        },
+        explore: {
+            name: "explore",
+            description: "Explore location",
+            callback: commandExplore,
         },
     };
 }

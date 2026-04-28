@@ -1,25 +1,37 @@
+import { Cache } from "./pokecache.js";
+
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
-
+  private static myCache = new Cache(15000);
   constructor() {}
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
     const myURL = pageURL ?? `${PokeAPI.baseURL}/location-area`;
+    const cachedData = PokeAPI.myCache.get(myURL);
+    if (cachedData) {
+      return cachedData;
+    }
     const response = await fetch(myURL);
     if (!response.ok) {
       throw new Error(`Response error: ${response.status}`); 
     }
     const data = await response.json();
+    PokeAPI.myCache.add(myURL, data);
     return data; 
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
     const myURL = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    const cachedData = PokeAPI.myCache.get(myURL);
+    if (cachedData) {
+      return cachedData;
+    }
     const response = await fetch(myURL);
     if (!response.ok) {
       throw new Error(`Response error: ${response.status}`); 
     }
     const data = await response.json();
+    PokeAPI.myCache.add(myURL, data);
     return data; 
   }
 }
