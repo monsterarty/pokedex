@@ -25,9 +25,9 @@ export async function startREPL(state: State) {
         }
 
         try {
-            await command.callback(state);
+            await command.callback(state, words[1]);
         } catch (err) {
-            throw new Error(`Error occured on command callback`)
+            throw new Error(`Error occured on command callback ${err}`);
         }
         rl.prompt();
     });

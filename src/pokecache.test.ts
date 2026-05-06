@@ -3,12 +3,12 @@ import { test, expect } from "vitest";
 
 test.concurrent.each([
   {
-    key: "https://example.com",
+    key: "https://pokeapi.co/api/v2/location-area/",
     val: "testdata",
     interval: 500, // 1/2 second
   },
   {
-    key: "https://example.com/path",
+    key: "https://pokeapi.co/api/v2/location-area/?offset=20&limit=20",
     val: "moretestdata",
     interval: 1000, // 1 second
   },
