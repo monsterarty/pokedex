@@ -6,7 +6,7 @@ export async function commandCatch(state: State, pokemonName: string) {
         return;
     }
     try {
-        const pokemon = await state.pokeAPI.fetchPokemon(pokemonName)
+        const pokemon = await state.pokeAPI.fetchPokemon(pokemonName);
         const baseExp = pokemon.base_experience;
         console.log(`Throwing a Pokeball at ${pokemon.name}...`);
         const baseExpChance = 1 - Math.max(0.05, (1 - baseExp / 300));
