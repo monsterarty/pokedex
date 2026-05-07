@@ -14,8 +14,12 @@ export type State = {
     pokeAPI: PokeAPI;
     nextLocationsURL: string | null;
     previousLocationsURL: string | null;
+    pokedex: Record<string, Pokemon>;
 };
 
+export type Pokemon = {
+    name: string;
+};
 
 export function initState(): State {
     const rl = createInterface({
@@ -27,8 +31,9 @@ export function initState(): State {
     const pokeAPI = new PokeAPI();
     const nextLocationsURL = null;
     const previousLocationsURL = null;
+    const pokedex = {};
     
 
-    return { rl, commands, pokeAPI, nextLocationsURL, previousLocationsURL};
+    return { rl, commands, pokeAPI, nextLocationsURL, previousLocationsURL, pokedex };
 }
 
